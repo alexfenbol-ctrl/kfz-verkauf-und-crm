@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "d1-starter-sessions-api-template",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-10-08",
+	"observability": { "enabled": true },
+	"assets": {
+		"directory": "./public/",
+		"binding": "ASSETS",
+		// Das Worker-Skript läuft nur für CRM und API; alles andere liefert Cloudflare direkt als statische Datei.
+		"run_worker_first": ["/crm", "/crm/*", "/api/*"],
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB01",
+			"database_name": "d1-starter-sessions-api",
+			"database_id": "bc231d6e-2268-4816-ac19-5d8ef4356b0d"
+		}
+	],
+	"upload_source_maps": true
+}

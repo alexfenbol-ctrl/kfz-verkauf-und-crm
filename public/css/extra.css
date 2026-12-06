@@ -1,0 +1,18 @@
+/* ---- additions (not in the original) ---- */
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:#0D2B4E;padding:8px 12px;border-radius:6px;font-weight:600}
+.skip-link:focus{left:8px}
+#toasts{position:fixed;right:32px;bottom:32px;z-index:100;width:356px;max-width:calc(100vw - 32px);display:flex;flex-direction:column;gap:14px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:6px;background:#fff;color:#0c0a09;border:1px solid #e4e4e7;border-radius:8px;padding:16px;font-size:13px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.1);animation:toast-in .35s ease both}
+.toast svg{flex:none;width:20px;height:20px}
+.toast.out{opacity:0;transform:translateY(8px);transition:all .3s}
+@keyframes toast-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@media(max-width:600px){#toasts{right:16px;left:16px;bottom:16px;width:auto;max-width:none}}
+#cc{position:fixed;left:16px;bottom:16px;z-index:90;max-width:520px;background:#fff;color:#374151;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;box-shadow:0 20px 40px rgba(0,0,0,.25);font-size:14px;line-height:1.5}
+#cc p{margin:0 0 12px}#cc a{text-decoration:underline}
+#cc div{display:flex;gap:10px;flex-wrap:wrap}
+#cc button{padding:9px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;border:1px solid #e5e7eb;background:#fff;color:#374151}
+#cc button.ok{background:#0D2B4E;border-color:#0D2B4E;color:#fff}
+@media(max-width:640px){#cc{right:16px}}
+.brand-hide{display:none}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
